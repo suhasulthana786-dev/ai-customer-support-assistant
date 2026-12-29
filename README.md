@@ -71,3 +71,7 @@ Suha Sulthana
 AI & Data Science Engineer
 
 GitHub: suhasulthana786-dev
+
+## 📸 Application Preview
+
+![NovaAssist AI Demo](novaassist-demo.png.jpg)
