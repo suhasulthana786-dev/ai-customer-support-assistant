@@ -45,16 +45,54 @@ st.title("🤖 NovaAssist AI")
 st.caption("Your intelligent customer experience, powered by Gemini.")
 
 # Sample customer knowledge base
+
+# Sample customer knowledge base for the NovaAssist demo
 knowledge_base = {
-    "delivery": "Our standard delivery time is 3-5 business days.",
-    "refund": "Refunds are processed within 5-7 business days.",
-    "payment": "We accept credit cards, debit cards and online payments.",
-    "support": "Our customer support team is available Monday to Friday.",
-    "services": "We provide online order assistance, delivery updates, payment support and refund guidance.",
-    "contact": "You can contact our customer support team for assistance.",
-    "hours": "Our customer support team is available Monday to Friday."
+    "delivery": """
+    Standard delivery takes 3–5 business days.
+    Delivery timelines may vary depending on the customer's location.
+    If an order is delayed, customers should contact customer support
+    with their order details.
+    """,
+
+    "refund": """
+    Refunds are processed within 5–7 business days after approval.
+    The time taken for the amount to appear may depend on the
+    customer's bank or payment provider.
+    Customers can contact support for refund updates.
+    """,
+
+    "payment": """
+    We accept credit cards, debit cards and online payments.
+    Customers should check with their bank if a payment fails.
+    Never share card PINs, passwords or OTPs with anyone.
+    """,
+
+    "support": """
+    Our customer support team is available Monday to Friday.
+    Customers can contact support for help with orders,
+    delivery, payments and refunds.
+    """,
+
+    "services": """
+    We provide online order assistance, delivery updates,
+    payment support and refund assistance.
+    """,
+
+    "contact": """
+    Customers can contact our customer support team for
+    assistance with their orders and services.
+    """,
+
+    "hours": """
+    Customer support is available Monday to Friday.
+    Exact opening and closing times are not specified.
+    """
 }
 
+
+
+                                               
 
 
 # Create answers using Gemini and conversation history
@@ -140,6 +178,7 @@ with col2:
 
     if st.button("🕒 Support Hours"):
         question = "What are your support hours?"
+
 if question:
     st.session_state.messages.append({
         "role": "user",
@@ -149,15 +188,20 @@ if question:
     with st.chat_message("user"):
         st.write(question)
 
-    answer = get_answer(question, st.session_state.messages[:-1])
+    with st.chat_message("assistant"):
+        with st.spinner("🤖 NovaAssist is thinking..."):
+            answer = get_answer(
+                question,
+                st.session_state.messages[:-1]
+            )
+
+        st.write(answer)
 
     st.session_state.messages.append({
         "role": "assistant",
         "content": answer
     })
 
-    with st.chat_message("assistant"):
-        st.write(answer)
 
 # Professional Sidebar
 
